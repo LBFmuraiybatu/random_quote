@@ -9,30 +9,26 @@ import (
 func main() {
 	// Initialize random seed
 	rand.Seed(time.Now().UnixNano())
-	
-	fmt.Println("🌟 Random Quote Generator 🌟")
-	fmt.Println("=============================")
-	
-	// Get all quotes
-	quotes := GetAllQuotes()
-	
-	// Display categories
-	fmt.Println("\nAvailable Categories:")
-	categories := GetCategories()
-	for i, category := range categories {
-		fmt.Printf("%d. %s\n", i+1, category)
+
+	// Initialize quote service
+	quoteService := NewQuoteService()
+
+	fmt.Println("=== Random Quote Generator ===")
+	fmt.Println("Available categories: wisdom, motivation, humor, technology")
+	fmt.Println()
+
+	// Generate random quotes
+	for i := 0; i < 5; i++ {
+		quote := quoteService.GetRandomQuote()
+		fmt.Printf("Quote %d:\n", i+1)
+		fmt.Printf("  \"%s\"\n", quote.Text)
+		fmt.Printf("  - %s (%s)\n", quote.Author, quote.Category)
+		fmt.Println()
 	}
-	
-	// Get random quote
-	randomQuote := GetRandomQuote(quotes)
-	
-	fmt.Printf("\n🎯 Your Random Quote:\n")
-	fmt.Printf("   \"%s\"\n", randomQuote.Text)
-	fmt.Printf("   — %s (%s)\n", randomQuote.Author, randomQuote.Category)
-	
-	// Get quote by specific category
-	fmt.Printf("\n🎲 Random Quote from 'Inspirational' category:\n")
-	inspirationalQuote := GetRandomQuoteByCategory(quotes, "Inspirational")
-	fmt.Printf("   \"%s\"\n", inspirationalQuote.Text)
-	fmt.Printf("   — %s\n", inspirationalQuote.Author)
+
+	// Get quote from specific category
+	fmt.Println("=== Quote from 'motivation' category ===")
+	motivationQuote := quoteService.GetQuoteByCategory("motivation")
+	fmt.Printf("  \"%s\"\n", motivationQuote.Text)
+	fmt.Printf("  - %s\n", motivationQuote.Author)
 }
